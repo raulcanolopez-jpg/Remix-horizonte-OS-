@@ -117,6 +117,8 @@
 
   body {
     font-family: var(--font-sans);
+    min-height: 100dvh;
+    overscroll-behavior: none;
   }
 
   h1, h2, h3, h4, .font-display {
@@ -177,6 +179,21 @@ html[data-interface="terminal"] .text-sky-700,
 html[data-interface="editorial"] .text-sky-700,
 html[data-interface="zen"] .text-sky-700 {
   color: var(--ui-accent-text);
+}
+
+@supports (padding: env(safe-area-inset-bottom)) {
+  .horizonte-header {
+    padding-top: env(safe-area-inset-top);
+  }
+
+  .horizonte-nav-mobile {
+    height: calc(3.5rem + env(safe-area-inset-bottom));
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  main {
+    padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)) !important;
+  }
 }
 
 html[data-interface="terminal"] main h1,

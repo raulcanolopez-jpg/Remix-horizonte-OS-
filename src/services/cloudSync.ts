@@ -1,6 +1,8 @@
 import { getIdToken } from '../lib/firebase';
 import type { HorizonteState, WorkspaceBookmark } from '../types/horizonte';
 
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL?.replace(/\/$/, '') || '';
+
 async function apiFetch(path: string, init: RequestInit = {}): Promise<Response> {
   const token = await getIdToken();
   if (!token) {
@@ -13,7 +15,7 @@ async function apiFetch(path: string, init: RequestInit = {}): Promise<Response>
     headers.set('Content-Type', 'application/json');
   }
 
-  const res = await fetch(path, { ...init, headers });
+  const res = await fetch(`${API_BASE_URL}${path}`, { ...init, headers });
   if (!res.ok) {
     let msg = `Error ${res.status}`;
     try {
